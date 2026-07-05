@@ -1,30 +1,37 @@
+import honey from "../../assets/images/honey.jpg";
+import protein from "../../assets/images/protein.jpg";
+import dryfruits from "../../assets/images/dryfruits.jpg";
+import oats from "../../assets/images/oats.jpg";
+import greentea from "../../assets/images/greentea.jpg";
+import supplements from "../../assets/images/supplements.jpg";
+
 function Categories() {
   const categories = [
-    {
-      name: "Organic Honey",
-      icon: "🍯",
-    },
-    {
-      name: "Protein",
-      icon: "💪",
-    },
-    {
-      name: "Dry Fruits",
-      icon: "🥜",
-    },
-    {
-      name: "Organic Oats",
-      icon: "🌾",
-    },
-    {
-      name: "Green Tea",
-      icon: "🍵",
-    },
-    {
-      name: "Supplements",
-      icon: "💊",
-    },
-  ];
+  {
+    name: "Organic Honey",
+    image: honey,
+  },
+  {
+    name: "Protein",
+    image: protein,
+  },
+  {
+    name: "Dry Fruits",
+    image: dryfruits,
+  },
+  {
+    name: "Organic Oats",
+    image: oats,
+  },
+  {
+    name: "Green Tea",
+    image: greentea,
+  },
+  {
+    name: "Supplements",
+    image: supplements,
+  },
+];
 
   return (
     <section className="py-20 bg-white">
@@ -43,9 +50,11 @@ function Categories() {
               className="bg-green-50 rounded-2xl p-6 shadow hover:shadow-xl hover:-translate-y-2 transition duration-300 cursor-pointer text-center"
             >
 
-              <div className="text-6xl">
-                {category.icon}
-              </div>
+              <img
+  src={category.image}
+  alt={category.name}
+  className="w-20 h-20 object-cover rounded-full mx-auto"
+/>
 
               <h3 className="mt-4 font-semibold text-lg">
                 {category.name}

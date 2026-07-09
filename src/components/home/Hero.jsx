@@ -1,42 +1,88 @@
+import heroImage from "../../assets/images/hero.png";
+import Button from "../ui/Button";
+import { Link } from "react-router-dom";
+
 function Hero() {
   return (
-    <section className="bg-gradient-to-r from-green-100 to-green-50 py-24">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+    <section className="bg-[#F8FAF5] min-h-screen flex items-center">
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
 
         {/* Left Side */}
-        <div className="md:w-1/2">
+        <div>
 
-          <h1 className="text-6xl font-bold text-green-700 leading-tight">
-            Eat Healthy
-            <br />
-            Live Better 🌿
-          </h1>
-
-          <p className="text-xl text-gray-700 mt-6">
-            100% Organic Nutrition Products delivered worldwide.
+          <p className="text-green-700 font-semibold uppercase tracking-widest">
+            Welcome to NutriDense
           </p>
 
-          <div className="mt-8 flex gap-4">
+          <h1 className="text-6xl font-bold text-gray-900 leading-tight mt-4">
+            Fresh Nutrition
+            <br />
+            Naturally Delicious.
+          </h1>
 
-            <button className="bg-green-700 text-white px-8 py-3 rounded-lg hover:bg-green-800 transition">
-              Shop Now
-            </button>
+          <p className="text-gray-600 text-lg mt-6 leading-8">
+            Discover premium organic foods, natural supplements,
+            proteins and healthy products carefully selected for
+            your family's wellness.
+          </p>
 
-            <button className="border-2 border-green-700 text-green-700 px-8 py-3 rounded-lg hover:bg-green-700 hover:text-white transition">
-              Learn More
-            </button>
+          <div className="flex gap-4 mt-8">
+
+            <Link to="/products">
+              <Button>
+                Shop Now
+              </Button>
+            </Link>
+
+            <Link to="/products">
+              <Button variant="outline">
+                Explore Products
+              </Button>
+            </Link>
+
+          </div>
+
+          <div className="grid grid-cols-3 gap-8 mt-12">
+
+            <div>
+              <h2 className="text-3xl font-bold text-green-700">
+                10K+
+              </h2>
+              <p className="text-gray-500">
+                Happy Customers
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-3xl font-bold text-green-700">
+                500+
+              </h2>
+              <p className="text-gray-500">
+                Organic Products
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-3xl font-bold text-green-700">
+                4.9★
+              </h2>
+              <p className="text-gray-500">
+                Customer Rating
+              </p>
+            </div>
 
           </div>
 
         </div>
 
         {/* Right Side */}
-        <div className="md:w-1/2 flex justify-center mt-10 md:mt-0">
+
+        <div className="flex justify-center">
 
           <img
-            src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=700"
-            alt="Organic Food"
-            className="rounded-3xl shadow-2xl"
+            src={heroImage}
+            alt="Healthy Organic Food"
+            className="w-full max-w-xl drop-shadow-2xl"
           />
 
         </div>

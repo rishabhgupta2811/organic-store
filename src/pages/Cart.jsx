@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
+import { Link } from "react-router-dom";
 
 function Cart() {
   const {
@@ -135,9 +136,11 @@ function Cart() {
 
               </div>
 
-              <button className="mt-8 w-full bg-green-700 text-white py-3 rounded-xl hover:bg-green-800">
-                Proceed to Checkout
-              </button>
+              <Link to="/checkout">
+  <button className="mt-8 w-full bg-green-700 text-white py-3 rounded-xl hover:bg-green-800">
+    Proceed to Checkout
+  </button>
+</Link>
 
             </div>
 

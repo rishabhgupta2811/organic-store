@@ -4,13 +4,29 @@ import { BrowserRouter } from "react-router-dom";
 import "./index.css";
 import App from "./App";
 import CartProvider from "./context/CartContext";
+import { Toaster } from "react-hot-toast";
+import WishlistProvider from "./context/WishlistContext";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <CartProvider>
-        <App />
-      </CartProvider>
-    </BrowserRouter>
-  </React.StrictMode>
+  <BrowserRouter>
+    <CartProvider>
+      <WishlistProvider>
+        <>
+          <App />
+
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              duration: 2500,
+              style: {
+                borderRadius: "12px",
+                background: "#166534",
+                color: "#fff",
+              },
+            }}
+          />
+        </>
+      </WishlistProvider>
+    </CartProvider>
+  </BrowserRouter>
 );

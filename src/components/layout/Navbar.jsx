@@ -57,10 +57,9 @@ function Navbar() {
             className="cursor-pointer hover:text-green-700"
           />
 
-          <FiHeart
-            size={22}
-            className="cursor-pointer hover:text-green-700"
-          />
+          <Link to="/wishlist">
+  <FiHeart size={24} />
+</Link>
 
           <Link to="/cart">
   <div className="relative cursor-pointer">

@@ -1,11 +1,18 @@
-import { createContext, useState } from "react";
-
+import { createContext, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 export const CartContext = createContext();
 
 function CartProvider({ children }) {
 
-  const [cartItems, setCartItems] = useState([]);
-  console.log(cartItems);
+  const [cartItems, setCartItems] = useState(() => {
+  const savedCart = localStorage.getItem("cart");
+
+  return savedCart ? JSON.parse(savedCart) : [];
+});
+
+useEffect(() => {
+  localStorage.setItem("cart", JSON.stringify(cartItems));
+}, [cartItems]);
 
   const addToCart = (product) => {
 
@@ -29,7 +36,7 @@ function CartProvider({ children }) {
         ...cartItems,
         { ...product, quantity: 1 },
       ]);
-
+      toast.success(`${product.name} added to cart!`);
     }
   };
 

@@ -1,12 +1,22 @@
 import { Link } from "react-router-dom";
-import { FiHeart } from "react-icons/fi";
-
 import { useContext } from "react";
+
+import { FiHeart } from "react-icons/fi";
+import { FaHeart } from "react-icons/fa";
+
 import { CartContext } from "../../context/CartContext";
+import { WishlistContext } from "../../context/WishlistContext";
 
 function ProductCard({ product }) {
 
   const { addToCart } = useContext(CartContext);
+
+  const { wishlistItems, toggleWishlist } =
+    useContext(WishlistContext);
+
+  const isFavourite = wishlistItems.find(
+    (item) => item.id === product.id
+  );
 
   return (
     <div className="bg-white rounded-3xl shadow-md overflow-hidden hover:shadow-2xl transition duration-300 group">
@@ -18,9 +28,20 @@ function ProductCard({ product }) {
           {product.discount}% OFF
         </span>
 
-        <button className="absolute right-4 top-4 bg-white p-2 rounded-full shadow hover:bg-red-50">
-          <FiHeart />
-        </button>
+        <button
+  onClick={(e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleWishlist(product);
+  }}
+  className="absolute right-4 top-4 bg-white p-2 rounded-full shadow hover:bg-red-50 transition z-20"
+>
+  {isFavourite ? (
+    <FaHeart className="text-red-500 text-xl" />
+  ) : (
+    <FiHeart className="text-xl" />
+  )}
+</button>
 
         <Link to={`/products/${product.id}`}>
           <img

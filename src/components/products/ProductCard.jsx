@@ -8,73 +8,102 @@ import { CartContext } from "../../context/CartContext";
 import { WishlistContext } from "../../context/WishlistContext";
 
 function ProductCard({ product }) {
-
   const { addToCart } = useContext(CartContext);
 
   const { wishlistItems, toggleWishlist } =
     useContext(WishlistContext);
 
-  const isFavourite = wishlistItems.find(
+  const isFavourite = wishlistItems.some(
     (item) => item.id === product.id
   );
 
   return (
-    <div className="bg-white rounded-3xl shadow-md overflow-hidden hover:shadow-2xl transition duration-300 group">
+    <div className="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
 
-      {/* Top */}
-      <div className="relative bg-green-50">
+      {/* Product Image */}
 
-        <span className="absolute left-4 top-4 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+      <div className="relative bg-[#F8FAF5] overflow-hidden">
+
+        {/* Discount */}
+
+        <span className="absolute top-4 left-4 z-10 bg-green-700 text-white text-xs font-semibold px-3 py-1 rounded-full">
           {product.discount}% OFF
         </span>
 
+        {/* Wishlist */}
+
         <button
-  onClick={(e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleWishlist(product);
-  }}
-  className="absolute right-4 top-4 bg-white p-2 rounded-full shadow hover:bg-red-50 transition z-20"
->
-  {isFavourite ? (
-    <FaHeart className="text-red-500 text-xl" />
-  ) : (
-    <FiHeart className="text-xl" />
-  )}
-</button>
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleWishlist(product);
+          }}
+          className="absolute top-4 right-4 z-10 bg-white p-2 rounded-full shadow hover:scale-110 transition"
+        >
+          {isFavourite ? (
+            <FaHeart className="text-red-500 text-lg" />
+          ) : (
+            <FiHeart className="text-lg" />
+          )}
+        </button>
+
+        {/* Product Image */}
 
         <Link to={`/products/${product.id}`}>
+
           <img
             src={product.image}
             alt={product.name}
-            className="h-64 w-full object-contain p-6 group-hover:scale-105 transition"
+            className="w-full h-56 md:h-64 object-contain p-6 transition duration-500 group-hover:scale-110"
           />
+
         </Link>
 
       </div>
 
-      {/* Details */}
-      <div className="p-6">
+      {/* Product Info */}
 
-        <h3 className="text-xl font-bold">
-          {product.name}
-        </h3>
+      <div className="p-5">
 
-        <p className="text-sm text-gray-500 mt-2">
+        {/* Brand */}
+
+        <p className="text-sm text-green-700 font-medium">
           {product.brand}
         </p>
 
-        <div className="flex items-center gap-2 mt-3">
+        {/* Name */}
 
-          <span className="text-yellow-500">
-            ⭐ {product.rating}
-          </span>
+        <Link to={`/products/${product.id}`}>
 
-          <span className="text-gray-400 text-sm">
-            ({product.reviews} Reviews)
+          <h3 className="mt-2 text-lg md:text-xl font-bold text-gray-900 hover:text-green-700 transition">
+            {product.name}
+          </h3>
+
+        </Link>
+
+        {/* Rating */}
+
+        <div className="flex items-center justify-between mt-3">
+
+          <div className="flex items-center gap-1">
+
+            <span className="text-yellow-500">
+              ⭐⭐⭐⭐⭐
+            </span>
+
+            <span className="text-sm text-gray-500">
+              ({product.reviews})
+            </span>
+
+          </div>
+
+          <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">
+            Free Delivery
           </span>
 
         </div>
+
+        {/* Price */}
 
         <div className="flex items-center gap-3 mt-4">
 
@@ -82,18 +111,31 @@ function ProductCard({ product }) {
             ₹{product.price}
           </span>
 
-          <span className="line-through text-gray-400">
+          <span className="text-gray-400 line-through">
             ₹{product.oldPrice}
           </span>
 
         </div>
 
-        <button
-          onClick={() => addToCart(product)}
-          className="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800 transition"
-        >
-          Add to Cart
-        </button>
+        {/* Buttons */}
+
+        <div className="mt-6 space-y-3">
+
+          <button
+            onClick={() => addToCart(product)}
+            className="w-full bg-green-700 hover:bg-green-800 text-white py-3 rounded-xl font-semibold transition"
+          >
+            🛒 Add to Cart
+          </button>
+
+          <Link
+            to={`/products/${product.id}`}
+            className="block w-full text-center border border-green-700 text-green-700 py-3 rounded-xl hover:bg-green-700 hover:text-white transition"
+          >
+            View Details
+          </Link>
+
+        </div>
 
       </div>
 

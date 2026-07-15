@@ -1,79 +1,68 @@
+import { products } from "../../data/products";
+import ProductCard from "../products/ProductCard";
+import { Link } from "react-router-dom";
+
 function FeaturedProducts() {
-  const products = [
-    {
-      id: 1,
-      name: "Organic Honey",
-      price: "₹499",
-      rating: "⭐⭐⭐⭐⭐",
-      image: "🍯",
-    },
-    {
-      id: 2,
-      name: "Protein Powder",
-      price: "₹1499",
-      rating: "⭐⭐⭐⭐⭐",
-      image: "💪",
-    },
-    {
-      id: 3,
-      name: "Organic Oats",
-      price: "₹299",
-      rating: "⭐⭐⭐⭐",
-      image: "🌾",
-    },
-    {
-      id: 4,
-      name: "Green Tea",
-      price: "₹399",
-      rating: "⭐⭐⭐⭐⭐",
-      image: "🍵",
-    },
-  ];
+  const featuredProducts = products.filter(
+    (product) => product.featured
+  );
 
   return (
-    <section className="py-20 bg-green-50">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-12 md:py-16 bg-[#F8FAF5]">
 
-        <h2 className="text-4xl font-bold text-center text-green-700 mb-12">
-          Featured Products
-        </h2>
+      <div className="max-w-7xl mx-auto px-5">
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* Heading */}
 
-          {products.map((product) => (
+        <div className="text-center mb-10">
 
-            <div
+          <span className="inline-block bg-green-100 text-green-700 px-4 py-1 rounded-full text-sm font-semibold">
+            Featured Collection
+          </span>
+
+          <h2 className="mt-4 text-3xl md:text-4xl font-bold text-gray-900">
+            Featured Products
+          </h2>
+
+          
+
+          <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
+            Discover our most loved organic foods, nutritional supplements
+            and healthy lifestyle essentials.
+          </p>
+
+        </div>
+
+        {/* Products */}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          {featuredProducts.slice(0, 4).map((product) => (
+
+            <ProductCard
               key={product.id}
-              className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition duration-300"
-            >
-
-              <div className="text-7xl text-center">
-                {product.image}
-              </div>
-
-              <h3 className="text-xl font-bold mt-4 text-center">
-                {product.name}
-              </h3>
-
-              <p className="text-center mt-2">
-                {product.rating}
-              </p>
-
-              <p className="text-center text-2xl font-bold text-green-700 mt-2">
-                {product.price}
-              </p>
-
-              <button className="w-full bg-green-700 text-white py-3 rounded-lg mt-5 hover:bg-green-800">
-                🛒 Add to Cart
-              </button>
-
-            </div>
+              product={product}
+            />
 
           ))}
 
         </div>
 
+        {/* Bottom Button */}
+
+        <div className="flex justify-center mt-10">
+
+          <Link
+            to="/products"
+            className="bg-green-700 text-white px-8 py-3 rounded-xl hover:bg-green-800 transition duration-300 shadow-lg"
+          >
+            View More Products →
+          </Link>
+
+        </div>
+
       </div>
+
     </section>
   );
 }

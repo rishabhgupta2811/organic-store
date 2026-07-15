@@ -1,70 +1,72 @@
+import { Link } from "react-router-dom";
+import { products } from "../../data/products";
+import ProductCard from "../products/ProductCard";
+
 function BestSeller() {
-  const products = [
-    {
-      name: "Organic Almonds",
-      price: "₹899",
-      image: "🥜",
-      badge: "🔥 Best Seller",
-    },
-    {
-      name: "Natural Peanut Butter",
-      price: "₹499",
-      image: "🥣",
-      badge: "🔥 Best Seller",
-    },
-    {
-      name: "Organic Green Tea",
-      price: "₹399",
-      image: "🍵",
-      badge: "🔥 Best Seller",
-    },
-  ];
+
+  const bestSellers = products.filter(
+    (product) => product.featured
+  );
 
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
 
-        <h2 className="text-4xl font-bold text-center text-green-700 mb-12">
-          🔥 Best Sellers
-        </h2>
+    <section className="py-12 md:py-16 bg-white">
 
-        <div className="grid md:grid-cols-3 gap-8">
+      <div className="max-w-7xl mx-auto px-5">
 
-          {products.map((item, index) => (
+        {/* Heading */}
 
-            <div
-              key={index}
-              className="bg-green-50 rounded-2xl shadow-lg p-6 hover:scale-105 transition duration-300"
-            >
+        <div className="text-center mb-10">
 
-              <span className="bg-red-500 text-white px-3 py-1 rounded-full text-sm">
-                {item.badge}
-              </span>
+          <span className="inline-block bg-red-100 text-red-600 px-4 py-1 rounded-full text-sm font-semibold">
+            🔥 Customer Favorites
+          </span>
 
-              <div className="text-7xl text-center mt-5">
-                {item.image}
-              </div>
+          <h2 className="mt-4 text-3xl md:text-4xl font-bold text-gray-900">
+            Best Sellers
+          </h2>
 
-              <h3 className="text-2xl font-bold text-center mt-4">
-                {item.name}
-              </h3>
+          <div className="w-20 h-1 bg-green-600 rounded-full mx-auto mt-4"></div>
 
-              <p className="text-center text-green-700 font-bold text-2xl mt-3">
-                {item.price}
-              </p>
+          <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
+            Explore our most loved products trusted by thousands of
+            happy customers across India.
+          </p>
 
-              <button className="w-full mt-5 bg-green-700 text-white py-3 rounded-lg hover:bg-green-800">
-                Buy Now
-              </button>
+        </div>
 
-            </div>
+        {/* Products */}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          {bestSellers.slice(0, 3).map((product) => (
+
+            <ProductCard
+              key={product.id}
+              product={product}
+            />
 
           ))}
 
         </div>
 
+        {/* Bottom Button */}
+
+        <div className="flex justify-center mt-10">
+
+          <Link
+            to="/products"
+            className="bg-green-700 text-white px-8 py-3 rounded-xl hover:bg-green-800 transition duration-300 shadow-lg"
+          >
+            Shop Best Sellers →
+          </Link>
+
+        </div>
+
       </div>
+
     </section>
+
   );
 }
 

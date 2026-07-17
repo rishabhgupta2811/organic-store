@@ -6,26 +6,30 @@ import App from "./App";
 import CartProvider from "./context/CartContext";
 import { Toaster } from "react-hot-toast";
 import WishlistProvider from "./context/WishlistContext";
+import { AddressProvider } from "./context/AddressContext";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <CartProvider>
       <WishlistProvider>
-        <>
-          <App />
+        <AddressProvider>
 
-          <Toaster
-            position="top-right"
-            toastOptions={{
-              duration: 2500,
-              style: {
-                borderRadius: "12px",
-                background: "#166534",
-                color: "#fff",
-              },
-            }}
-          />
-        </>
+          <>
+            <App />
+
+            <Toaster
+              position="top-right"
+              toastOptions={{
+                duration: 2500,
+                style: {
+                  borderRadius: "12px",
+                  background: "#166534",
+                  color: "#fff",
+                },
+              }}
+            />
+          </>
+        </AddressProvider>
       </WishlistProvider>
     </CartProvider>
   </BrowserRouter>

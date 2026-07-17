@@ -10,6 +10,13 @@ import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
 import Checkout from "./pages/Checkout";
 import OrderSuccess from "./pages/OrderSuccess";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
+import Dashboard from "./pages/Dashboard";
+import Profile from "./pages/Profile";
+import MyOrders from "./pages/MyOrders";
+import Addresses from "./pages/Addresses";
+import Settings from "./pages/Settings";
 
 function App() {
   return (
@@ -24,6 +31,13 @@ function App() {
       <Route path="/wishlist" element={<Wishlist />} />
       <Route path="/checkout" element={<Checkout />} />
       <Route path="/order-success" element={<OrderSuccess />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/profile" element={<Profile />} />
+      <Route path="/orders" element={<MyOrders />} />
+      <Route path="/addresses" element={<Addresses />} />
+      <Route path="/settings" element={<Settings />} />
     </Routes>
   );
 }

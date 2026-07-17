@@ -12,23 +12,66 @@ function ProductGrid() {
   const [category, setCategory] = useState("All");
   const [sort, setSort] = useState("");
 
+  const [priceRange, setPriceRange] = useState(5000);
+  const [rating, setRating] = useState(0);
+  const [inStockOnly, setInStockOnly] = useState(false);
+
+  const clearFilters = () => {
+    setSearch("");
+    setCategory("All");
+    setSort("");
+    setPriceRange(5000);
+    setRating(0);
+    setInStockOnly(false);
+  };
+
   let filteredProducts = products.filter((product) => {
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(search.toLowerCase());
+    const matchesSearch =
+      product.name.toLowerCase().includes(search.toLowerCase()) ||
+      product.brand.toLowerCase().includes(search.toLowerCase());
 
     const matchesCategory =
       category === "All" || product.category === category;
 
-    return matchesSearch && matchesCategory;
+    const matchesPrice = product.price <= priceRange;
+
+    const matchesRating = product.rating >= rating;
+
+    const matchesStock =
+      !inStockOnly || product.stock > 0;
+
+    return (
+      matchesSearch &&
+      matchesCategory &&
+      matchesPrice &&
+      matchesRating &&
+      matchesStock
+    );
   });
 
-  if (sort === "low") {
-    filteredProducts.sort((a, b) => a.price - b.price);
-  }
+  switch (sort) {
+    case "low":
+      filteredProducts.sort((a, b) => a.price - b.price);
+      break;
 
-  if (sort === "high") {
-    filteredProducts.sort((a, b) => b.price - a.price);
+    case "high":
+      filteredProducts.sort((a, b) => b.price - a.price);
+      break;
+
+    case "rating":
+      filteredProducts.sort((a, b) => b.rating - a.rating);
+      break;
+
+    case "discount":
+      filteredProducts.sort((a, b) => b.discount - a.discount);
+      break;
+
+    case "popular":
+      filteredProducts.sort((a, b) => b.reviews - a.reviews);
+      break;
+
+    default:
+      break;
   }
 
   return (
@@ -47,6 +90,13 @@ function ProductGrid() {
         <FilterSidebar
           category={category}
           setCategory={setCategory}
+          priceRange={priceRange}
+          setPriceRange={setPriceRange}
+          rating={rating}
+          setRating={setRating}
+          inStockOnly={inStockOnly}
+          setInStockOnly={setInStockOnly}
+          clearFilters={clearFilters}
         />
 
         <SortDropdown
@@ -54,16 +104,34 @@ function ProductGrid() {
           setSort={setSort}
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+        <p className="text-gray-600 mb-6">
+          Showing <span className="font-semibold">{filteredProducts.length}</span> Products
+        </p>
 
-          {filteredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-            />
-          ))}
+        {filteredProducts.length === 0 ? (
+          <div className="text-center py-20">
 
-        </div>
+            <h2 className="text-3xl font-bold text-gray-800">
+              No Products Found
+            </h2>
+
+            <p className="text-gray-500 mt-3">
+              Try changing your search or filters.
+            </p>
+
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            {filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+              />
+            ))}
+
+          </div>
+        )}
 
       </div>
     </section>

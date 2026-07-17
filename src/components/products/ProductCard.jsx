@@ -85,61 +85,72 @@ function ProductCard({ product }) {
 
         <div className="flex items-center justify-between mt-3">
 
-          <div className="flex items-center gap-1">
-
-            <span className="text-yellow-500">
-              ⭐⭐⭐⭐⭐
+          <div className="flex items-center gap-2">
+            <span className="bg-green-700 text-white text-xs px-2 py-1 rounded">
+              ⭐ {product.rating}
             </span>
 
             <span className="text-sm text-gray-500">
-              ({product.reviews})
+              ({product.reviews} Reviews)
             </span>
-
           </div>
 
-          <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">
-            Free Delivery
-          </span>
-
         </div>
 
-        {/* Price */}
+        <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">
+          Free Delivery
+        </span>
 
-        <div className="flex items-center gap-3 mt-4">
+      </div>
 
-          <span className="text-2xl font-bold text-green-700">
-            ₹{product.price}
-          </span>
+      {/* Price */}
 
-          <span className="text-gray-400 line-through">
-            ₹{product.oldPrice}
-          </span>
+      <div className="flex items-center gap-3 mt-4">
 
-        </div>
+        <span className="text-2xl font-bold text-green-700">
+          ₹{product.price}
+        </span>
 
-        {/* Buttons */}
+        <span className="text-gray-400 line-through">
+          ₹{product.oldPrice}
+        </span>
 
-        <div className="mt-6 space-y-3">
+        <p
+          className={`mt-2 text-sm font-medium ${product.stock > 20
+              ? "text-green-600"
+              : "text-red-600"
+            }`}
+        >
+          {product.stock > 20
+            ? "In Stock"
+            : "Only Few Left"}
+        </p>
 
-          <button
-            onClick={() => addToCart(product)}
-            className="w-full bg-green-700 hover:bg-green-800 text-white py-3 rounded-xl font-semibold transition"
-          >
-            🛒 Add to Cart
-          </button>
+      </div>
 
-          <Link
-            to={`/products/${product.id}`}
-            className="block w-full text-center border border-green-700 text-green-700 py-3 rounded-xl hover:bg-green-700 hover:text-white transition"
-          >
-            View Details
-          </Link>
+      {/* Buttons */}
 
-        </div>
+      <div className="mt-6 space-y-3">
+
+        <button
+          onClick={() => addToCart(product)}
+          className="w-full bg-green-700 hover:bg-green-800 text-white py-3 rounded-xl font-semibold transition"
+        >
+          🛒 Add to Cart
+        </button>
+
+        <Link
+          to={`/products/${product.id}`}
+          className="block w-full text-center border border-green-700 text-green-700 py-3 rounded-xl hover:bg-green-700 hover:text-white transition"
+        >
+          View Details
+        </Link>
 
       </div>
 
     </div>
+
+    
   );
 }
 

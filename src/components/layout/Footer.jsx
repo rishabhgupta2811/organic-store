@@ -25,21 +25,27 @@ function Footer() {
 
           <div>
 
-            <h2 className="text-3xl font-extrabold">
+            {/* Logo */}
 
-              <span className="text-green-500">
-                Nutri
-              </span>
+            <div className="text-center md:text-left">
 
-              <span className="text-white">
-                Dense
-              </span>
+              <h2 className="text-3xl font-extrabold text-white leading-none">
+                Nutri<span className="text-green-300">Dense</span>
+              </h2>
 
-            </h2>
+              <div className="flex items-center justify-center md:justify-start mt-1">
 
-            <p className="tracking-[6px] text-xs text-green-400 mt-1">
-              NATURALS
-            </p>
+                <div className="h-[1px] w-10 bg-green-300"></div>
+
+                <span className="mx-2 text-[11px] tracking-[5px] font-semibold text-green-300 uppercase">
+                  Naturals
+                </span>
+
+                <div className="h-[1px] w-10 bg-green-300"></div>
+
+              </div>
+
+            </div>
 
             <p className="mt-6 leading-7 text-gray-400">
               Premium organic foods and healthy nutrition
@@ -166,7 +172,7 @@ function Footer() {
 
                 <FaPhoneAlt className="text-green-400 mt-1" />
 
-                <span>+91 98765 43210</span>
+                <span>+91 9905577242</span>
 
               </div>
 
